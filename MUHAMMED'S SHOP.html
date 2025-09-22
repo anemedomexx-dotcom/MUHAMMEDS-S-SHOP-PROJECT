@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MUHAMMED'S SHOP</title>
+  <style>
+    :root{
+      --main:#ff4d4d;
+      --accent:#0077ff;
+      --bg-dark:#0d0d0d;
+      --card-bg: rgba(255,255,255,0.96);
+      --muted:#444;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Cairo",sans-serif;background:var(--bg-dark);color:#222;direction:rtl;}
+    .site-bg{position:fixed;inset:0;background:url("https://i.postimg.cc/V6Nqbggm/image.jpg") center/cover no-repeat;filter:brightness(0.5);z-index:-2;}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:-1;}
+
+    .start-screen{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:url("https://i.postimg.cc/V6Nqbggm/image.jpg") center/cover no-repeat;
+      z-index:10;
+      transition:opacity .5s;
+    }
+    .start-card{
+      text-align:center;
+      color:white;
+      background:rgba(0,0,0,0.6);
+      padding:30px;
+      border-radius:14px;
+    }
+    .start-btn{padding:12px 20px;border:none;border-radius:30px;background:var(--main);color:white;cursor:pointer;font-weight:700;font-size:14px;}
+    .start-btn:hover{background:#ff3333;}
+
+    .container{max-width:1200px;margin:80px auto;display:grid;grid-template-columns:1fr 320px;gap:20px;padding:20px;}
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+    .card{background:var(--card-bg);border-radius:var(--radius);padding:14px;box-shadow:0 6px 18px rgba(0,0,0,0.15);display:flex;flex-direction:column;gap:10px;}
+    .card img{
+      width:100%;
+      height:300px;
+      object-fit:contain;
+      border-radius:var(--radius);
+      background:#fff;
+    }
+    .card h4{margin:0;font-size:16px;color:var(--accent);}
+    .meta{font-size:13px;color:var(--muted);}
+    select{padding:6px;border-radius:6px;border:1px solid #ccc;}
+    .qty-range{width:100%;}
+    .qty-label{text-align:center;font-weight:700;}
+    .add-btn{margin-top:auto;background:var(--accent);color:white;border:none;padding:10px;border-radius:var(--radius);cursor:pointer;font-weight:600;}
+    .add-btn:hover{background:#005fd6;}
+
+    .cart{background:var(--card-bg);padding:16px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.15);}
+    .cart h3{margin:0 0 10px;color:var(--main);}
+    .cart-item{display:flex;gap:8px;align-items:center;background:#f7f7f7;padding:8px;border-radius:10px;margin-bottom:6px;}
+    .cart-item img{width:48px;height:48px;object-fit:cover;border-radius:8px;}
+    .cart-item .info{flex:1;font-size:13px;}
+    .cart-item .remove{color:#b00;cursor:pointer;font-size:12px;}
+    .checkout{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
+    .checkout .row{display:flex;justify-content:space-between;align-items:center;}
+    .checkout button{background:var(--main);color:white;border:none;padding:10px;border-radius:var(--radius);cursor:pointer;font-weight:700;}
+    .checkout button:hover{background:#e60000;}
+
+    #checkoutPage{display:none;max-width:800px;margin:60px auto;padding:20px;background:white;border-radius:var(--radius);}
+    #checkoutPage h2{margin-top:0;color:var(--accent);}
+    .order-item{display:flex;gap:10px;align-items:center;background:#f7f7f7;padding:10px;border-radius:10px;margin-bottom:8px;}
+    .order-item img{width:60px;height:60px;border-radius:8px;object-fit:cover;}
+    .order-info{flex:1;font-size:14px;}
+    .confirm-btn{background:var(--main);color:white;border:none;padding:12px 18px;border-radius:var(--radius);cursor:pointer;font-weight:700;margin-top:20px;}
+    .confirm-btn:hover{background:#e60000;}
+    .back-btn{background:var(--accent);color:white;border:none;padding:8px 14px;border-radius:var(--radius);cursor:pointer;margin-top:20px;}
+    .back-btn:hover{background:#005fd6;}
+  </style>
+</head>
+<body>
+
+  <div class="site-bg"></div><div class="overlay"></div>
+
+  <div class="start-screen" id="startScreen">
+    <div class="start-card">
+      <h2> MUHAMMED'S SHOP</h2>
+      <button class="start-btn" id="startBtn">DISCOVER MORE</button>
+    </div>
+  </div>
+
+  <main class="container" id="mainContent" style="display:none;">
+    <section>
+      <h2 style="color:white;">The collection</h2>
+      <div class="products" id="products"></div>
+    </section>
+    <aside class="cart">
+      <h3>Your cart</h3>
+      <div id="cartList"></div>
+      <div class="checkout">
+        <div class="row"><div id="cartSummary">Items: 0 |total price:  pounds</div>
+          <button id="clearCart">delete</button></div>
+        <button id="checkoutBtn">Buy now</button>
+
+        <fieldset>
+          <legend>Your Name</legend>
+          <label>First Name :</label>
+          <input type="text" placeholder=""><br><br>
+          <label>Second Name :</label>
+          <input type="text" placeholder=""><br><br>
+        </fieldset>
+
+        <form>
+          <label>Your Phone :</label>
+          <input type="text"><br><br>
+          <label>Email :</label>
+          <input type="email"><br><br>
+          <label>Password :</label>
+          <input type="password"><br><br>
+          <label>Repassword :</label>
+          <input type="password"><br><br>
+          <label>Message :</label>
+          <input type="text" placeholder="Leave a message for me"><br><br>
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </form>
+
+        <footer>
+          <p>&copy; <span id="year"></span> MUHAMMED'S SHOP. All rights reserved.</p>
+        </footer>
+        <script>
+          document.getElementById ('year').textContent = new Date().getFullYear();
+        </script>
+      </div>
+    </aside>
+  </main>
+
+  <section id="checkoutPage">
+    <h2> complete shopping</h2>
+    <div id="orderList"></div>
+    <h3 id="orderTotal"></h3>
+    <button class="confirm-btn" id="confirmOrder"> confirm your order</button>
+    <button class="back-btn" id="backBtn">back to market </button>
+  </section>
+
+  <script>
+    const products=[
+      {id:1,src:"https://i.postimg.cc/X7WK09Bj/image.jpg",title:"Brown chemise",price:650},
+      {id:2,src:"https://i.postimg.cc/9QbHBPZr/image.jpg",title:"Blue chemise",price:650},
+      {id:3,src:"https://i.postimg.cc/7PzvRrSv/image.jpg",title:"Brown polo shirt",price:800},
+      {id:4,src:"https://i.postimg.cc/FFyWcrjK/image.jpg",title:"Black polo shirt",price:800},
+      {id:5,src:"https://i.postimg.cc/Y0RzPS3f/image.jpg",title:"Black tailored pants",price:950},
+      {id:6,src:"https://i.postimg.cc/FzT0ZBrT/image.jpg",title:"blue casual pants",price:950},
+    ];
+    let cart=JSON.parse(localStorage.getItem("cart")||"[]");
+
+    const productsEl=document.getElementById("products");
+    const cartList=document.getElementById("cartList");
+    const cartSummary=document.getElementById("cartSummary");
+    const orderList=document.getElementById("orderList");
+    const orderTotal=document.getElementById("orderTotal");
+
+    function renderProducts(){
+      productsEl.innerHTML="";
+      products.forEach(p=>{
+        const card=document.createElement("div");
+        card.className="card";
+        card.innerHTML=`
+          <img src="${p.src}">
+          <h4>${p.title}</h4>
+          <div class="meta">price: ${p.price} pounds</div>
+          <select>
+            <option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+          </select>
+          <input type="range" min="1" max="10" value="1" class="qty-range">
+          <div class="qty-label">Amount: <span>1</span></div>
+          <button class="add-btn">Add To Cart </button>
+        `;
+        const range=card.querySelector(".qty-range");
+        const label=card.querySelector(".qty-label span");
+        range.addEventListener("input",()=>{label.textContent=range.value});
+        card.querySelector(".add-btn").addEventListener("click",()=>{
+          addToCart(p,card.querySelector("select").value,Number(range.value));
+        });
+        productsEl.appendChild(card);
+      });
+    }
+
+    function addToCart(product,size,qty){
+      const found=cart.find(c=>c.id===product.id&&c.size===size);
+      if(found)found.qty+=qty;else cart.push({...product,size,qty});
+      saveCart();renderCart();
+    }
+    function removeItem(idx){cart.splice(idx,1);saveCart();renderCart();}
+    function saveCart(){localStorage.setItem("cart",JSON.stringify(cart));}
+    function renderCart(){
+      cartList.innerHTML="";
+      if(cart.length===0){cartList.innerHTML="<p> Cart is empty</p>";}
+      cart.forEach((c,i)=>{
+        const div=document.createElement("div");
+        div.className="cart-item";
+        div.innerHTML=`<img src="${c.src}">
+        <div class="info">${c.title}<br>size: ${c.size} | amount: ${c.qty}<br><strong>${c.qty*c.price} pound</strong></div>
+        <div class="remove" onclick="removeItem(${i})">delete</div>`;
+        cartList.appendChild(div);
+      });
+      const totalQty=cart.reduce((s,a)=>s+a.qty,0);
+      const totalPrice=cart.reduce((s,a)=>s+a.qty*a.price,0);
+      cartSummary.textContent=`pieces: ${totalQty} | price: ${totalPrice} pounds`;
+    }
+
+    function renderCheckout(){
+      orderList.innerHTML="";
+      const totalPrice=cart.reduce((s,a)=>s+a.qty*a.price,0);
+      cart.forEach(c=>{
+        const item=document.createElement("div");
+        item.className="order-item";
+        item.innerHTML=`<img src="${c.src}"><div class="order-info">${c.title} - ${c.size}<br>عدد: ${c.qty} × ${c.price} = <strong>${c.qty*c.price} جنيه</strong></div>`;
+        orderList.appendChild(item);
+      });
+      orderTotal.textContent=`Total price: ${totalPrice} pound`;
+    } 
+
+    document.getElementById("clearCart").onclick=()=>{cart=[];saveCart();renderCart();};
+    document.getElementById("checkoutBtn").onclick=()=>{
+      document.getElementById("mainContent").style.display="none";
+      document.getElementById("checkoutPage").style.display="block";
+      renderCheckout();
+    };
+    document.getElementById("backBtn").onclick=()=>{
+      document.getElementById("checkoutPage").style.display="none";
+      document.getElementById("mainContent").style.display="grid";
+    };
+    document.getElementById("confirmOrder").onclick=()=>{
+      alert(" The Order Has Been Confirmed✅");
+      cart=[];saveCart();renderCart();
+      document.getElementById("checkoutPage").style.display="none";
+      document.getElementById("mainContent").style.display="grid";
+    };
+
+    document.getElementById("startBtn").onclick=()=>{
+      document.getElementById("startScreen").style.opacity=0;
+      setTimeout(()=>{document.getElementById("startScreen").style.display="none";document.getElementById("mainContent").style.display="grid";},500);
+    };
+
+    renderProducts();renderCart();
+  </script>
+</body>
+</html>
